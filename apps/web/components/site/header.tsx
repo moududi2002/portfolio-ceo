@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 
 interface Props {
   name: string;
+  photo: string;
   menu: { key: string; title: string }[];
   cv: string;
 }
@@ -40,7 +41,7 @@ function useCurrentSection(keys: string, enabled: boolean) {
   return current;
 }
 
-export function SiteHeader({ name, menu, cv }: Props) {
+export function SiteHeader({ name, photo, menu, cv }: Props) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const current = useCurrentSection(menu.map((item) => item.key).join(","), path === "/");
@@ -61,8 +62,16 @@ export function SiteHeader({ name, menu, cv }: Props) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/92 backdrop-blur-md">
       <div className="shell flex h-18 items-center justify-between gap-6">
-        <Link href="/" className="font-serif text-[1.35rem] font-semibold tracking-tight">
-          {name}
+        <Link
+          href="/"
+          className="flex items-center gap-3 font-serif text-[1.35rem] font-semibold tracking-tight"
+        >
+          <img
+            src={photo}
+            alt={name}
+            className="size-11 rounded-full object-cover border border-line"
+          />
+          <span>{name}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

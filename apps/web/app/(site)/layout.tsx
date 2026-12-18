@@ -35,7 +35,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <a href="#main" className="button button-solid fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0">
         Skip to content
       </a>
-      <SiteHeader name={site.name} menu={menu} cv={site.cv} />
+      <SiteHeader
+          name={site.name}
+          photo={site.photo}
+          menu={menu}
+          cv={site.cv}
+        />
       <main id="main">{children}</main>
       <SiteFooter site={site} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
