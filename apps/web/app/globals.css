@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* Colours come from the portrait: the cobalt tie, the pale suit, navy ink. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ink: #12233f;
+  --color-soft: #4b5b76;
+  --color-tie: #1f55b5;
+  --color-tie-deep: #163f89;
+  --color-mist: #ecf2fa;
+  --color-haze: #f6f9fd;
+  --color-line: #d3deed;
+  --color-butter: #ffe7a0;
+  --color-butter-deep: #7a5600;
+  --color-danger: #b3261e;
+  --color-leaf: #0f7355;
+
+  --font-serif: "STIX Two Text Variable", "STIX Two Text", "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+
+  --text-display: clamp(3.25rem, min(8.2vw, 14svh), 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.9rem, 3.2vw, 2.75rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.018em;
+  --text-statement: clamp(1.8rem, 4.4vw, 3.9rem);
+  --text-statement--line-height: 1.16;
+  --text-statement--letter-spacing: -0.022em;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tie);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-butter);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Links in running text: the underline grows from the left on hover. */
+@utility ink-link {
+  color: var(--color-tie);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.35s var(--ease-out-soft), color 0.2s;
+  &:hover {
+    color: var(--color-tie-deep);
+    background-size: 100% 2px;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid #93a5c1;
+  border-radius: 6px;
+  background: var(--color-white);
+  padding: 0.65rem 0.8rem;
+  color: var(--color-ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder {
+    color: #6d7c95;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-tie);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-tie) 22%, transparent);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+@utility button-solid {
+  background: var(--color-tie);
+  color: var(--color-white);
+  &:hover:not(:disabled) {
+    background: var(--color-tie-deep);
+  }
+}
+
+@utility button-line {
+  border: 1px solid #93a5c1;
+  background: var(--color-white);
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    border-color: var(--color-tie);
+    color: var(--color-tie);
+  }
+}
+
+/* The editing drawer in the admin panel. */
+@keyframes slide-in {
+  from {
+    transform: translateX(3rem);
+    opacity: 0;
+  }
+}
